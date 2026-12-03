@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
 /* ===== نموذج الحجز: يفتح واتساب برسالة جاهزة (بدون سيرفر) ===== */
 (function () {
   // رقم واتساب المركز اللي بيستقبل الحجز (بصيغة دولية بدون + أو أصفار)
-  var CLINIC_WHATSAPP = '201069849530';
+  var CLINIC_WHATSAPP = '201062728370';
 
   // مواعيد العمل (نفس جدول الصفحة). الأيام: 0=الأحد ... 6=السبت. start/end بالساعات (24)
   var HOURS = {
@@ -146,8 +146,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     var h = +fTime.value;
     var d = parseDate(fDate.value);
+    var isW = fGender.value === 'women';
     var msg = [
-      'السلام عليكم، عايز أحجز موعد في مركز بدايه للعلاج الطبيعي:',
+      'السلام عليكم، ' + (isW ? 'عايزة' : 'عايز') + ' أحجز موعد في مركز بداية للعلاج الطبيعي:',
       'الاسم: ' + name,
       'رقم الموبايل: ' + phone,
       'الخدمة: ' + el('fService').value,
